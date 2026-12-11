@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Aprenda Português · Aprann Pòtigè</title>
+<meta name="claude:search" content="Site bilíngue colorido para aprender português do Brasil e crioulo haitiano (kreyòl ayisyen). Tem aulas por tema, busca, botões de áudio, jogo de escuta e um formulário para adicionar novas palavras. Parece um app de idiomas.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--tx:#14213d;--mut:#5c6b80;--card:rgba(255,255,255,.88);--br:rgba(20,33,61,.12);--pt:#139a5b;--ht:#2149c9;--red:#d21034;--sun:#ffc93c;--ok:#139a5b;--no:#d21034;--bg1:#e9f7ef;--bg2:#e6edff;--bg3:#fff4d6;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--tx:#eef2fb;--mut:#a7b4c9;--card:rgba(24,34,56,.88);--br:rgba(255,255,255,.14);--pt:#4fd69b;--ht:#8aa8ff;--bg1:#0c1a17;--bg2:#0e1633;--bg3:#241d0a}}
+:root[data-theme="dark"]{--tx:#eef2fb;--mut:#a7b4c9;--card:rgba(24,34,56,.88);--br:rgba(255,255,255,.14);--pt:#4fd69b;--ht:#8aa8ff;--bg1:#0c1a17;--bg2:#0e1633;--bg3:#241d0a}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;color:var(--tx);font:17px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;min-height:100vh;background:radial-gradient(circle at 12% 8%,var(--bg1) 0,transparent 45%),radial-gradient(circle at 92% 20%,var(--bg2) 0,transparent 50%),radial-gradient(circle at 50% 100%,var(--bg3) 0,transparent 55%),var(--bg2);background-attachment:fixed}
+.wrap{max-width:780px;margin:auto;padding:0 16px 48px}
+.hero{margin:16px 0 8px;padding:22px 20px;border-radius:24px;color:#fff;background:linear-gradient(120deg,#139a5b 0,#2149c9 55%,#d21034 100%);box-shadow:0 10px 30px rgba(33,73,201,.28)}
+.hero h1{margin:0;font-size:1.6rem;line-height:1.2}
+.hero p{margin:6px 0 0;opacity:.92}
+nav{display:flex;gap:8px;padding:10px 0;overflow-x:auto;position:sticky;top:0;z-index:5}
+nav button,.chip{border:1px solid var(--br);background:var(--card);color:var(--tx);border-radius:999px;padding:10px 16px;font-size:1rem;cursor:pointer;white-space:nowrap;backdrop-filter:blur(8px)}
+nav button.on,.chip.on{background:linear-gradient(120deg,var(--pt),var(--ht));color:#fff;border-color:transparent;font-weight:700}
+.card{background:var(--card);border:1px solid var(--br);border-radius:20px;padding:16px;margin:12px 0;box-shadow:0 4px 14px rgba(20,33,61,.08);backdrop-filter:blur(8px)}
+.w{border-left:6px solid var(--c,var(--ht))}
+.row{display:flex;align-items:center;gap:12px;justify-content:space-between;margin:8px 0}
+.pt{color:var(--pt);font-weight:800;font-size:1.1rem}.ht{color:var(--ht);font-weight:800;font-size:1.1rem}
+.tag{font-size:.72rem;text-transform:uppercase;letter-spacing:.06em;color:var(--mut)}
+.play{flex:none;width:54px;height:54px;border-radius:50%;border:0;color:#fff;font-size:1.3rem;cursor:pointer;box-shadow:0 4px 10px rgba(0,0,0,.2)}
+.play:active{transform:scale(.94)}
+.pt-b{background:linear-gradient(135deg,#1fc77a,#0e7d49)}.ht-b{background:linear-gradient(135deg,#4a72f0,#1b3aa8)}
+.ex{background:rgba(255,201,60,.18);border-radius:12px;padding:10px 12px;color:var(--tx);font-size:.93rem;margin-top:10px}
+input,select{width:100%;padding:13px 14px;font-size:1rem;border-radius:14px;border:1px solid var(--br);background:var(--card);color:var(--tx);margin:4px 0 10px;font-family:inherit}
+label{font-size:.85rem;font-weight:700;color:var(--mut)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.opts{display:grid;gap:10px;margin-top:14px}
+.opt{padding:15px;border-radius:14px;border:2px solid var(--br);background:var(--card);color:var(--tx);font-size:1.05rem;cursor:pointer;text-align:left}
+.opt.ok{border-color:var(--ok);background:rgba(19,154,91,.2)}.opt.no{border-color:var(--no);background:rgba(210,16,52,.18)}
+.big{width:100%;margin-top:8px;padding:15px;border:0;border-radius:14px;background:linear-gradient(120deg,var(--pt),var(--ht));color:#fff;font-size:1.05rem;font-weight:700;cursor:pointer}
+.del{border:0;background:none;color:var(--red);cursor:pointer;font-size:.85rem;text-decoration:underline}
+.note{font-size:.86rem;color:var(--mut)}
+.msg{color:var(--ok);font-weight:700;min-height:1.4em}
+.chat{display:flex;flex-direction:column;gap:10px;max-height:50vh;overflow-y:auto;padding:4px 2px;margin:10px 0}
+.b{max-width:90%;padding:12px 14px;border-radius:18px;overflow-wrap:anywhere}
+.b.me{align-self:flex-end;background:linear-gradient(120deg,var(--pt),var(--ht));color:#fff}
+.b.bot{align-self:flex-start;background:var(--card);border:1px solid var(--br)}
+.bar{display:flex;gap:8px;align-items:center}
+.bar input{margin:0}
+.mini{border:0;border-radius:12px;padding:10px 14px;color:#fff;cursor:pointer;font-size:.95rem}
+.ctl{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}
+.ctl select{width:auto;margin:0;padding:8px 10px}
+.avatar{font-size:2.2rem}
+.vg{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:10px 0}
+@media (min-width:560px){.vg{grid-template-columns:repeat(3,1fr)}}
+.vg>div{background:rgba(127,127,127,.1);border-radius:12px;padding:8px 10px;font-size:.92rem}
+details.card summary{cursor:pointer;font-weight:800}
+details.card p{margin:8px 0 0}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="hero">
+<h1>🇧🇷 Português ⇄ Kreyòl Ayisyen 🇭🇹</h1>
+<p>Aprenda português do Brasil · Aprann pòtigè Brezil</p>
+</div>
+<nav id="tabs">
+<button data-t="home" class="on">🏠 Início · Akèy</button>
+<button data-t="learn">📚 Aulas · Leson</button>
+<button data-t="quiz">🎧 Prática · Pratik</button>
+<button data-t="verbs">📖 Verbos · Vèb</button>
+<button data-t="pierre">🤖 Pierre</button>
+<button data-t="add">➕ Adicionar · Ajoute</button>
+</nav>
+<main>
+<section id="home">
+<div class="card">
+<p><b>Bem-vindo!</b> Escolha um tema, toque no botão para ouvir e repita em voz alta.</p>
+<p><b>Byenveni!</b> Chwazi yon tèm, peze bouton an pou tande, epi repete byen fò.</p>
+<button class="big" onclick="go('learn')">Começar · Kòmanse</button>
+</div>
+<div class="card"><span class="pt">● Português</span> &nbsp; <span class="ht">● Kreyòl</span>
+<p class="note">Os áudios usam a voz do aparelho. Para vozes reais, grave MP3 e preencha <code>aPt</code> / <code>aHt</code> nos dados.</p></div>
+</section>
+
+<section id="learn" hidden>
+<input type="search" id="q" placeholder="🔎 Buscar · Chèche…">
+<div class="chips" id="chips"></div>
+<div id="list"></div>
+</section>
+
+<section id="quiz" hidden>
+<div class="card">
+<div class="tag" id="qinfo"></div>
+<div class="row"><b id="qtxt"></b><button class="play ht-b" id="qplay" aria-label="Ouvir">🔊</button></div>
+<div class="opts" id="qopts"></div>
+<button class="big" id="qnext" hidden>Próxima · Pwochen ➜</button>
+</div>
+</section>
+
+<section id="verbs" hidden>
+<h3 style="margin:8px 0">📘 Gramática · Gramè</h3>
+<details class="card"><summary>Pronomes · Pwonon</summary>
+<p><span class="pt">eu</span> = <span class="ht">mwen</span> · <span class="pt">você / tu</span> = <span class="ht">ou</span> · <span class="pt">ele / ela</span> = <span class="ht">li</span> · <span class="pt">nós</span> = <span class="ht">nou</span> · <span class="pt">vocês</span> = <span class="ht">nou</span> · <span class="pt">eles / elas</span> = <span class="ht">yo</span></p></details>
+<details class="card"><summary>O verbo muda ou não? · Vèb la chanje?</summary>
+<p class="pt">Em português o verbo muda: eu como, nós comemos, eles comem.</p>
+<p class="ht">Nan kreyòl vèb la pa chanje: mwen manje, nou manje, yo manje.</p></details>
+<details class="card"><summary>Passado, presente e futuro · Tan yo</summary>
+<p><span class="ht">Mwen manje</span> = <span class="pt">Eu como</span></p>
+<p><span class="ht">Mwen <b>ap</b> manje</span> = <span class="pt">Eu estou comendo</span></p>
+<p><span class="ht">Mwen <b>te</b> manje</span> = <span class="pt">Eu comi</span></p>
+<p><span class="ht">Mwen <b>pral</b> manje</span> = <span class="pt">Eu vou comer</span></p></details>
+<details class="card"><summary>Negação · Negasyon</summary>
+<p><span class="pt">Eu não como.</span> = <span class="ht">Mwen <b>pa</b> manje.</span></p>
+<p><span class="pt">Eu não tenho casa.</span> = <span class="ht">Mwen <b>pa</b> gen kay.</span></p></details>
+<details class="card"><summary>Artigos: o, a, um, uma · Atik yo</summary>
+<p class="pt">Em português: o carro, a casa, um carro, uma casa (masculino e feminino).</p>
+<p class="ht">Nan kreyòl pa gen maskilen ak feminen: yon kay (uma casa), kay la (a casa).</p></details>
+<details class="card"><summary>Perguntas · Kesyon</summary>
+<p><span class="pt">o que</span> = <span class="ht">kisa</span> · <span class="pt">onde</span> = <span class="ht">ki kote</span> · <span class="pt">quando</span> = <span class="ht">kilè</span> · <span class="pt">como</span> = <span class="ht">kijan</span> · <span class="pt">quanto</span> = <span class="ht">konbyen</span> · <span class="pt">por que</span> = <span class="ht">poukisa</span> · <span class="pt">quem</span> = <span class="ht">ki moun</span></p></details>
+<details class="card"><summary>Ser ou estar? · Ser oswa estar?</summary>
+<p class="pt">SER: quem você é, profissão, origem. Eu sou pedreiro.</p>
+<p class="pt">ESTAR: lugar e estado agora. Eu estou aqui. Eu estou cansado.</p>
+<p class="ht">Nan kreyòl: Mwen se mason. · Mwen la. · Mwen fatige.</p></details>
+<h3 style="margin:18px 0 8px">🔤 30 verbos mais usados · 30 vèb ki pi itilize</h3>
+<p class="note">6 pessoas: <b>eu, tu, ele/ela</b> (você usa a forma de ele/ela), <b>nós, vós</b> (pouco usado no Brasil) e <b>eles/elas</b> (vocês usa a forma de eles/elas). Em kreyòl o verbo é igual nas 6 pessoas. · Nan kreyòl vèb la menm bagay pou 6 moun yo.</p>
+<input type="search" id="vq" placeholder="🔎 Buscar verbo · Chèche vèb…">
+<div id="vlist"></div>
+</section>
+
+<section id="pierre" hidden>
+<div class="card">
+<div class="row"><div><b>🤖 Pierre</b><div class="note">Seu professor de conversa · Pwofesè konvèsasyon ou</div></div><span class="avatar">🤖</span></div>
+<div class="ctl">
+<select id="pLvl"><option>Iniciante</option><option>Básico</option><option>Intermediário</option></select>
+<select id="pSpd"><option value="0.65">Áudio: bem devagar</option><option value="0.8" selected>Áudio: claro</option><option value="0.95">Áudio: normal</option></select>
+<label><input type="checkbox" id="pAuto" checked style="width:auto;margin:0 4px 0 0">falar sozinho</label>
+<label><input type="checkbox" id="pVoice" style="width:auto;margin:0 4px 0 0">🎙️ conversa só por voz</label>
+<select id="pVl"><option value="pt-BR">Eu falo: Português</option><option value="fr-FR">Eu falo: Kreyòl (aproximado)</option></select>
+</div>
+<div class="note">Escolha um tema para começar · Chwazi yon tèm pou kòmanse:</div>
+<div class="chips" id="starters"></div>
+<div class="chat" id="chat"></div>
+<div class="bar"><input id="pIn" placeholder="Escreva em português ou kreyòl…"><button class="play ht-b" id="pMic" hidden aria-label="Falar">🎤</button><button class="play pt-b" id="pSend" aria-label="Enviar">➤</button></div>
+<button class="del" id="pReset">Nova conversa · Nouvo konvèsasyon</button>
+<div class="note" id="pNote"></div>
+</div>
+</section>
+
+<section id="add" hidden>
+<div class="card">
+<h3 style="margin-top:0">➕ Nova palavra · Nouvo mo</h3>
+<label>Tema · Tèm</label>
+<input id="fT" list="themes" placeholder="Ex.: Saudações, Casa, Comida…">
+<datalist id="themes"></datalist>
+<label class="pt">Português</label>
+<input id="fPt" placeholder="Ex.: Bom dia">
+<label class="ht">Kreyòl</label>
+<input id="fHt" placeholder="Ex.: Bonjou">
+<label>Frase de exemplo em português (opcional)</label>
+<input id="fExPt" placeholder="Ex.: Bom dia, senhor.">
+<label>Fraz egzanp an kreyòl (opsyonèl)</label>
+<input id="fExHt" placeholder="Ex.: Bonjou, mesye.">
+<button class="big" id="fSave">Salvar · Anrejistre</button>
+<div class="msg" id="fMsg"></div>
+<p class="note">As palavras novas ficam salvas neste aparelho e aparecem em Aulas e Prática, com o botão “excluir”.</p>
+</div>
+</section>
+</main>
+</div>
+<script>
+// aPt / aHt: coloque aqui o caminho do MP3 quando tiver (ex.: "audio/bom_dia_pt.mp3")
+var W=[
+["Saudações","Bom dia","Bonjou","Bom dia, senhor.","Bonjou, mesye."],
+["Saudações","Boa tarde","Bonswa","Boa tarde, tudo bem?","Bonswa, kijan ou ye?"],
+["Saudações","Tudo bem?","Kijan ou ye?","Tudo bem, e você?","Mwen byen, e ou menm?"],
+["Saudações","Obrigado","Mèsi","Muito obrigado!","Mèsi anpil!"],
+["Saudações","Por favor","Souple","Água, por favor.","Dlo, souple."],
+["Saudações","Meu nome é…","Mwen rele…","Meu nome é João.","Mwen rele Jan."],
+["Trabalho","Onde fica o escritório?","Ki kote biwo a ye?","Eu trabalho no escritório.","Mwen travay nan biwo a."],
+["Trabalho","Eu trabalho","Mwen travay","Eu trabalho todos os dias.","Mwen travay chak jou."],
+["Trabalho","Preciso de ajuda","Mwen bezwen èd","Preciso de ajuda aqui.","Mwen bezwen èd isit la."],
+["Saúde","Preciso ir ao hospital","Mwen bezwen ale lopital","O hospital fica perto.","Lopital la tou pre."],
+["Saúde","Médico","Doktè","Quero falar com o médico.","Mwen vle pale ak doktè a."],
+["Transporte","Onde fica o ponto de ônibus?","Ki kote estasyon bis la ye?","O ônibus chega às oito.","Bis la rive a uit è."],
+["Transporte","Quanto custa a passagem?","Konbyen pasaj la koute?","A passagem é cara?","Èske pasaj la chè?"],
+["Documentos","Qual é o seu endereço?","Ki adrès ou?","Escreva seu endereço aqui.","Ekri adrès ou isit la."],
+["Compras","Quanto custa?","Konbyen li koute?","Quanto custa o pão?","Konbyen pen an koute?"],
+["Compras","Quero comprar pão","Mwen vle achte pen","Quero comprar pão e leite.","Mwen vle achte pen ak lèt."]
+].map(function(a){return{t:a[0],pt:a[1],ht:a[2],ex:a[3],exh:a[4]}});
+var RATE=.8,KEY="aulas_pt_ht_custom",custom=[],theme="Todos",cur=null,score=0,total=0;
+var ICON={"Saudações":"👋","Trabalho":"💼","Saúde":"🏥","Transporte":"🚌","Documentos":"📄","Compras":"🛒"};
+var COL=["#139a5b","#2149c9","#d21034","#e69500","#8e44ad","#0e8a9c","#c2185b"];
+var $=function(i){return document.getElementById(i)};
+try{custom=JSON.parse(localStorage.getItem(KEY)||"[]")}catch(e){custom=[]}
+function all(){return W.concat(custom)}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(custom))}catch(e){}}
+function themes(){return all().map(function(w){return w.t}).filter(function(v,i,a){return a.indexOf(v)===i})}
+function color(t){return COL[themes().indexOf(t)%COL.length]}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function speak(txt,lang,file,cb){
+  try{
+    if(file){new Audio(file).play();return}
+    var s=window.speechSynthesis;if(!s)return;s.cancel();
+    var u=new SpeechSynthesisUtterance(txt.replace("…",""));
+    var vs=s.getVoices(),code=lang==="ht"?"ht":"pt-br";
+    var v=vs.find(function(x){return x.lang.toLowerCase().indexOf(code)===0});
+    if(!v&&lang==="ht")v=vs.find(function(x){return x.lang.indexOf("fr")===0});
+    if(v)u.voice=v;u.lang=v?v.lang:(lang==="ht"?"fr-FR":"pt-BR");u.rate=RATE;if(cb)u.onend=cb;s.speak(u);
+  }catch(e){}
+}
+function go(t){
+  ["home","learn","quiz","verbs","pierre","add"].forEach(function(x){$(x).hidden=x!==t});
+  document.querySelectorAll("#tabs button").forEach(function(b){b.classList.toggle("on",b.dataset.t===t)});
+  if(t==="quiz"&&!cur)nextQ();
+}
+document.querySelectorAll("#tabs button").forEach(function(b){b.onclick=function(){go(b.dataset.t)}});
+function chips(){
+  var th=["Todos"].concat(themes());
+  $("chips").innerHTML="";
+  th.forEach(function(x){var b=document.createElement("button");b.className="chip"+(x===theme?" on":"");b.textContent=(ICON[x]||"📚")+" "+x;if(x==="Todos")b.textContent="⭐ Todos";b.onclick=function(){theme=x;chips();render()};$("chips").appendChild(b)});
+  $("themes").innerHTML=themes().map(function(t){return'<option value="'+esc(t)+'">'}).join("");
+}
+function render(){
+  var q=$("q").value.toLowerCase(),L=$("list");L.innerHTML="";
+  all().forEach(function(w,i){
+    if(theme!=="Todos"&&w.t!==theme)return;
+    if(q&&(w.pt+" "+w.ht).toLowerCase().indexOf(q)<0)return;
+    var isC=i>=W.length,d=document.createElement("div");d.className="card w";d.style.setProperty("--c",color(w.t));
+    d.innerHTML='<div class="tag">'+(ICON[w.t]||"📚")+' '+esc(w.t)+(isC?' · ✏️ sua palavra':'')+'</div>'+
+    '<div class="row"><div><span class="tag">Português</span><div class="pt">'+esc(w.pt)+'</div></div><button class="play pt-b" aria-label="Ouvir português">🔊</button></div>'+
+    '<div class="row"><div><span class="tag">Kreyòl</span><div class="ht">'+esc(w.ht)+'</div></div><button class="play ht-b" aria-label="Tande kreyòl">🔊</button></div>'+
+    ((w.ex||w.exh)?'<div class="ex">'+esc(w.ex||"")+'<br>'+esc(w.exh||"")+'</div>':'')+
+    (isC?'<button class="del">excluir · efase</button>':'');
+    var b=d.querySelectorAll(".play");
+    b[0].onclick=function(){speak(w.pt,"pt",w.aPt)};
+    b[1].onclick=function(){speak(w.ht,"ht",w.aHt)};
+    if(isC)d.querySelector(".del").onclick=function(){custom.splice(i-W.length,1);save();cur=null;chips();render()};
+    L.appendChild(d);
+  });
+  if(!L.children.length)L.innerHTML='<p class="note">Nada encontrado · Pa gen anyen.</p>';
+}
+$("q").oninput=render;
+$("fSave").onclick=function(){
+  var t=$("fT").value.trim()||"Outros",p=$("fPt").value.trim(),h=$("fHt").value.trim();
+  if(!p||!h){$("fMsg").style.color="var(--no)";$("fMsg").textContent="Preencha português e kreyòl · Ranpli tou de.";return}
+  custom.push({t:t,pt:p,ht:h,ex:$("fExPt").value.trim(),exh:$("fExHt").value.trim()});save();
+  ["fPt","fHt","fExPt","fExHt"].forEach(function(i){$(i).value=""});
+  $("fMsg").style.color="var(--ok)";$("fMsg").textContent="✔ Salvo! · Anrejistre!";
+  cur=null;chips();render();
+};
+function nextQ(){
+  var A=all(),i=Math.floor(Math.random()*A.length),toHt=Math.random()<.5;
+  cur={w:A[i],toHt:toHt};
+  var pool=A.filter(function(_,j){return j!==i}).sort(function(){return Math.random()-.5}).slice(0,3);
+  var opts=pool.concat([A[i]]).sort(function(){return Math.random()-.5});
+  $("qinfo").textContent="Acertos · Bon repons: "+score+" / "+total;
+  $("qtxt").textContent=toHt?"Ouça o português → escolha o kreyòl":"Tande kreyòl la → chwazi pòtigè a";
+  $("qplay").className="play "+(toHt?"pt-b":"ht-b");
+  $("qnext").hidden=true;$("qopts").innerHTML="";
+  opts.forEach(function(o){
+    var b=document.createElement("button");b.className="opt";b.textContent=toHt?o.ht:o.pt;
+    b.onclick=function(){
+      if(!$("qnext").hidden)return;total++;
+      if(o===cur.w){score++;b.classList.add("ok")}else{b.classList.add("no");
+        document.querySelectorAll(".opt").forEach(function(x){if(x.textContent===(toHt?cur.w.ht:cur.w.pt))x.classList.add("ok")})}
+      $("qinfo").textContent="Acertos · Bon repons: "+score+" / "+total;$("qnext").hidden=false;
+    };
+    $("qopts").appendChild(b);
+  });
+  $("qplay").onclick=function(){toHt?speak(cur.w.pt,"pt",cur.w.aPt):speak(cur.w.ht,"ht",cur.w.aHt)};
+  setTimeout(function(){$("qplay").onclick()},200);
+}
+$("qnext").onclick=nextQ;
+if(window.speechSynthesis)speechSynthesis.getVoices();
+
+var sample=null,dict=null,hist=[],busy=false,listening=false;
+function pNote(){$("pNote").textContent="Pierre funciona quando o site é aberto no claude.ai, com sua conta. · Pierre mache lè w louvri sit la nan claude.ai."}
+(function(){
+  if(!window.claude||!claude.use){pNote();return}
+  claude.use("sample").then(function(x){sample=x;if(!x)pNote()}).catch(pNote);
+  claude.use("dictation").then(function(d){if(!d)return;dict=d;$("pMic").hidden=false;
+    d.onFinal(function(r){$("pIn").value=($("pIn").value+" "+r.text).trim()});
+    d.onState(function(st){listening=st.state==="listening";$("pMic").textContent=listening?"⏹":"🎤"})}).catch(function(){});
+})();
+function mk(label,cls,fn){var b=document.createElement("button");b.className="mini "+cls;b.textContent=label;b.onclick=fn;return b}
+function bubble(who,o){
+  var d=document.createElement("div");d.className="b "+who;
+  if(who==="me"){d.textContent=o}else{
+    var a=document.createElement("div");a.className="pt";a.textContent=o.pt;d.appendChild(a);
+    if(o.ht){var h=document.createElement("div");h.className="ht";h.textContent=o.ht;d.appendChild(h)}
+    if(o.tip){var t=document.createElement("div");t.className="ex";t.textContent="💡 "+o.tip;d.appendChild(t)}
+    var r=document.createElement("div");r.className="row";
+    r.appendChild(mk("🔊 Português","pt-b",function(){speak(o.pt,"pt")}));
+    if(o.ht)r.appendChild(mk("🔊 Kreyòl","ht-b",function(){speak(o.ht,"ht")}));
+    d.appendChild(r);
+  }
+  $("chat").appendChild(d);$("chat").scrollTop=$("chat").scrollHeight;return d;
+}
+function parseP(t){
+  try{t=String(t).replace(/```json|```/g,"");var i=t.indexOf("{"),j=t.lastIndexOf("}");var o=JSON.parse(t.slice(i,j+1));
+    return{pt:String(o.pt||""),ht:String(o.ht||""),tip:String(o.tip||"")}}
+  catch(e){return{pt:String(t).slice(0,400),ht:"",tip:""}}
+}
+function ask(text,hidden){
+  if(busy)return;if(!sample){pNote();return}
+  busy=true;$("pSend").disabled=true;try{var uu=new SpeechSynthesisUtterance(" ");uu.volume=0;speechSynthesis.speak(uu)}catch(e){}
+  if(!hidden){bubble("me",text);hist.push("Aluno: "+text)}
+  var th=document.createElement("div");th.className="b bot";th.textContent="Pierre está pensando… · Pierre ap panse…";$("chat").appendChild(th);$("chat").scrollTop=$("chat").scrollHeight;
+  var pr="Você é Pierre, um professor robô simpático e paciente. O aluno fala crioulo haitiano e está aprendendo português do Brasil (também pode ser um brasileiro aprendendo kreyòl). Nível do aluno: "+$("pLvl").value+". Conduza uma conversa curta e prática, com frases curtas e simples, palavras do dia a dia e sem gírias. Se o aluno errar, corrija com gentileza no campo tip. Responda SOMENTE com um JSON, sem texto extra, neste formato: {\"pt\":\"sua resposta em português do Brasil, 1 a 2 frases curtas, terminando com uma pergunta simples\",\"ht\":\"a mesma resposta em kreyòl ayisyen, ortografia oficial\",\"tip\":\"correção ou dica curta em kreyòl, vazio se não precisar\"}\n\nConversa até agora:\n"+hist.slice(-12).join("\n")+(hidden?"\n"+text:"")+"\n\nResponda agora como Pierre.";
+  sample(pr,{cache:false,modelTier:"quick"}).then(function(r){
+    var o=parseP(r.text);th.remove();bubble("bot",o);hist.push("Pierre: "+o.pt);
+    var after=function(){if($("pVoice").checked&&SR&&!recOn)listen()};
+    if($("pAuto").checked||$("pVoice").checked)speak(o.pt,"pt",null,function(){if(o.ht)speak(o.ht,"ht",null,after);else after()});
+  }).catch(function(e){
+    th.textContent=(e&&e.code==="rate_limited")?"Muitas mensagens. Espere um pouco. · Tann yon ti moman.":"Pierre não conseguiu responder agora. Tente de novo. · Eseye ankò.";
+  }).then(function(){busy=false;$("pSend").disabled=false});
+}
+[["👋 Apresentação","apresentações e saudações"],["💼 Trabalho","trabalho e obra"],["🏥 Saúde","consulta no hospital"],["🛒 Compras","compras no mercado"],["🚌 Transporte","ônibus e endereços"]].forEach(function(s){
+  var b=document.createElement("button");b.className="chip";b.textContent=s[0];
+  b.onclick=function(){hist=[];$("chat").innerHTML="";ask("(O aluno quer praticar o tema: "+s[1]+". Comece você, com uma saudação e uma pergunta simples.)",true)};
+  $("starters").appendChild(b);
+});
+function sendP(){var v=$("pIn").value.trim();if(!v)return;$("pIn").value="";ask(v)}
+$("pSend").onclick=sendP;
+$("pIn").onkeydown=function(e){if(e.key==="Enter")sendP()};
+$("pReset").onclick=function(){hist=[];$("chat").innerHTML="";if(window.speechSynthesis)speechSynthesis.cancel()};
+$("pSpd").onchange=function(){RATE=parseFloat($("pSpd").value)};
+var SR=window.SpeechRecognition||window.webkitSpeechRecognition,rec=null,recOn=false;
+if(SR)$("pMic").hidden=false;
+function listen(){
+  try{if(window.speechSynthesis)speechSynthesis.cancel()}catch(e){}
+  if(SR){
+    if(recOn){try{rec.stop()}catch(e){}return}
+    var fin="";rec=new SR();rec.lang=$("pVl").value;rec.interimResults=true;rec.continuous=false;
+    rec.onstart=function(){recOn=true;$("pMic").textContent="⏹";$("pIn").placeholder="Estou ouvindo… · Mwen ap koute…"};
+    rec.onresult=function(e){var t="";for(var i=0;i<e.results.length;i++)t+=e.results[i][0].transcript;$("pIn").value=t;fin=t};
+    rec.onerror=function(e){if(e.error==="not-allowed"||e.error==="service-not-allowed")$("pNote").textContent="Microfone bloqueado. Permita o microfone no navegador ou escreva. · Mikwofòn bloke. Pèmèt li oswa ekri."};
+    rec.onend=function(){recOn=false;$("pMic").textContent="🎤";$("pIn").placeholder="Escreva em português ou kreyòl…";if(fin.trim()&&$("pVoice").checked)sendP()};
+    try{rec.start()}catch(e){}
+  }else if(dict){if(listening)dict.stop();else dict.start().catch(function(){})}
+}
+$("pMic").onclick=function(){listen()};
+var V=[
+"ser|ye / se|ye|sou,é,somos,são|Eu sou pedreiro.|Mwen se mason.",
+"estar|ye / la|la|estou,está,estamos,estão|Eu estou aqui.|Mwen la.",
+"ter|gen / genyen|gen|tenho,tem,temos,têm|Eu tenho uma casa.|Mwen gen yon kay.",
+"fazer|fè|fè|faço,faz,fazemos,fazem|Eu faço o almoço.|Mwen fè manje midi a.",
+"ir|ale|ale|vou,vai,vamos,vão|Eu vou ao trabalho.|Mwen ale nan travay.",
+"vir|vini|vini|venho,vem,vimos,vêm|Ele vem amanhã.|Li vini demen.",
+"poder|kapab|kapab|posso,pode,podemos,podem|Eu posso ajudar.|Mwen kapab ede.",
+"querer|vle|vle|quero,quer,queremos,querem|Eu quero água.|Mwen vle dlo.",
+"dizer|di|di|digo,diz,dizemos,dizem|Ele diz a verdade.|Li di laverite.",
+"falar|pale|pale|falo,fala,falamos,falam|Eu falo português.|Mwen pale pòtigè.",
+"ver|wè|wè|vejo,vê,vemos,veem|Eu vejo a casa.|Mwen wè kay la.",
+"dar|bay|bay|dou,dá,damos,dão|Ele dá o dinheiro.|Li bay lajan an.",
+"saber|konnen|konnen|sei,sabe,sabemos,sabem|Eu sei o endereço.|Mwen konnen adrès la.",
+"trabalhar|travay|travay|trabalho,trabalha,trabalhamos,trabalham|Nós trabalhamos hoje.|Nou travay jodi a.",
+"comer|manje|manje|como,come,comemos,comem|Eu como pão.|Mwen manje pen.",
+"beber|bwè|bwè|bebo,bebe,bebemos,bebem|Eu bebo água.|Mwen bwè dlo.",
+"dormir|dòmi|dòmi|durmo,dorme,dormimos,dormem|Eu durmo cedo.|Mwen dòmi bonè.",
+"morar|rete|rete|moro,mora,moramos,moram|Eu moro perto.|Mwen rete tou pre.",
+"esperar|tann|tann|espero,espera,esperamos,esperam|Eu espero o ônibus.|Mwen tann bis la.",
+"precisar|bezwen|bezwen|preciso,precisa,precisamos,precisam|Eu preciso de ajuda.|Mwen bezwen èd.",
+"gostar|renmen|renmen|gosto,gosta,gostamos,gostam|Eu gosto de café.|Mwen renmen kafe.",
+"comprar|achte|achte|compro,compra,compramos,compram|Eu compro pão.|Mwen achte pen.",
+"pagar|peye|peye|pago,paga,pagamos,pagam|Eu pago o aluguel.|Mwen peye lwaye a.",
+"ajudar|ede|ede|ajudo,ajuda,ajudamos,ajudam|Eu ajudo você.|Mwen ede ou.",
+"entender|konprann|konprann|entendo,entende,entendemos,entendem|Eu entendo você.|Mwen konprann ou.",
+"aprender|aprann|aprann|aprendo,aprende,aprendemos,aprendem|Eu aprendo português.|Mwen aprann pòtigè.",
+"escrever|ekri|ekri|escrevo,escreve,escrevemos,escrevem|Eu escrevo meu nome.|Mwen ekri non mwen.",
+"ler|li|li|leio,lê,lemos,leem|Eu leio o contrato.|Mwen li kontra a.",
+"ouvir|tande|tande|ouço,ouve,ouvimos,ouvem|Eu ouço o áudio.|Mwen tande odyo a.",
+"chegar|rive|rive|chego,chega,chegamos,chegam|Eu chego às oito.|Mwen rive a uit è."
+].map(function(l){var a=l.split("|");return{pt:a[0],ht:a[1],k:a[2],f:a[3].split(","),ex:a[4],exh:a[5]}});
+var T={};
+"ser:és,sois;estar:estás,estais;ter:tens,tendes;fazer:fazes,fazeis;ir:vais,ides;vir:vens,vindes;poder:podes,podeis;querer:queres,quereis;dizer:dizes,dizeis;falar:falas,falais;ver:vês,vedes;dar:dás,dais;saber:sabes,sabeis;trabalhar:trabalhas,trabalhais;comer:comes,comeis;beber:bebes,bebeis;dormir:dormes,dormis;morar:moras,morais;esperar:esperas,esperais;precisar:precisas,precisais;gostar:gostas,gostais;comprar:compras,comprais;pagar:pagas,pagais;ajudar:ajudas,ajudais;entender:entendes,entendeis;aprender:aprendes,aprendeis;escrever:escreves,escreveis;ler:lês,ledes;ouvir:ouves,ouvis;chegar:chegas,chegais".split(";").forEach(function(s){var a=s.split(":");T[a[0]]=a[1].split(",")});
+V.forEach(function(v){var t=T[v.pt]||["",""];v.f=[v.f[0],t[0],v.f[1],v.f[2],t[1],v.f[3]]});
+function vrender(){
+  var q=$("vq").value.toLowerCase(),L=$("vlist");L.innerHTML="";
+  var P=["eu","tu","ele/ela","nós","vós","eles/elas"],K=["mwen","ou","li","nou","nou","yo"];
+  V.forEach(function(v,i){
+    if(q&&(v.pt+" "+v.ht).toLowerCase().indexOf(q)<0)return;
+    var d=document.createElement("div");d.className="card w";d.style.setProperty("--c",COL[i%COL.length]);
+    d.innerHTML='<div class="tag">#'+(i+1)+' · presente · prezan</div>'+
+      '<div style="font-size:1.2rem"><span class="pt">'+esc(v.pt)+'</span> ⇄ <span class="ht">'+esc(v.ht)+'</span></div>'+
+      '<div class="vg">'+P.map(function(p,k){return'<div><span class="tag">'+p+' · '+K[k]+'</span><br><b class="pt">'+esc(P[k].split(" ")[0]+" "+v.f[k])+'</b><br><b class="ht">'+K[k]+' '+esc(v.k)+'</b></div>'}).join("")+'</div>'+
+      '<div class="ex">'+esc(v.ex)+'<br>'+esc(v.exh)+'</div><div class="btns"></div>';
+    var B=d.querySelector(".btns");
+    B.appendChild(mk("🔊 Português","pt-b",function(){speak(v.pt,"pt")}));
+    B.appendChild(mk("🔊 Kreyòl","ht-b",function(){speak(v.ht.split(" /")[0],"ht")}));
+    B.appendChild(mk("▶ Exemplo PT","pt-b",function(){speak(v.ex,"pt")}));
+    B.appendChild(mk("▶ Egzanp KR","ht-b",function(){speak(v.exh,"ht")}));
+    L.appendChild(d);
+  });
+  if(!L.children.length)L.innerHTML='<p class="note">Nada encontrado · Pa gen anyen.</p>';
+}
+$("vq").oninput=vrender;
+vrender();
+chips();render();
+</script>
+</body>
+</html>
